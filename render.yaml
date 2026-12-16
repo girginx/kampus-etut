@@ -1,0 +1,20 @@
+# Render Blueprint: Render bu dosyayı okuyarak siteyi otomatik kurar.
+# Veritabanı Render'da değil Neon'da (PostgreSQL); bağlantı adresi DATABASE_URL olarak girilir.
+services:
+  - type: web
+    name: kampus-etut
+    runtime: ruby
+    plan: free
+    region: frankfurt
+    buildCommand: bundle install && bundle exec rails assets:precompile
+    startCommand: bundle exec rails db:migrate && bundle exec rails db:seed && bundle exec puma -C config/puma.rb
+    healthCheckPath: /up
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: RAILS_ENV
+        value: production
+      - key: WEB_CONCURRENCY
+        value: "0"
