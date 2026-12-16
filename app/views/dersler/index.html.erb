@@ -1,0 +1,28 @@
+<% content_for :title, "Dersler" %>
+<% yonetebilir = mevcut_kullanici.admin? || mevcut_kullanici.bolum_yetkilisi? %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Dersler</h1>
+  <% if yonetebilir %><%= link_to "+ Ders ekle", new_ders_path, class: "btn btn-primary" %><% end %>
+</div>
+<div class="card"><div class="card-body p-0">
+  <table class="table mb-0">
+    <thead><tr><th>Kod</th><th>Ders</th><th>Bölüm</th><th>Dönem</th><th></th></tr></thead>
+    <tbody>
+      <% @dersler.each do |d| %>
+        <tr>
+          <td class="fw-semibold"><%= d.kod %></td>
+          <td><%= d.ad %></td>
+          <td><%= d.bolum.ad %></td>
+          <td><%= Ders::DONEMLER[d.donem] %></td>
+          <td class="text-end text-nowrap">
+            <%= link_to "Gruplar", gruplar_path(ders_id: d.id), class: "btn btn-sm btn-outline-primary" %>
+            <% if mevcut_kullanici.admin? || (mevcut_kullanici.bolum_yetkilisi? && mevcut_kullanici.bolum_id == d.bolum_id) %>
+              <%= link_to "Düzenle", edit_ders_path(d), class: "btn btn-sm btn-outline-secondary" %>
+              <%= button_to "Sil", ders_path(d), method: :delete, class: "btn btn-sm btn-outline-danger", form: { class: "d-inline", data: { confirm: "Ders silinecek. Emin misiniz?" } } %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div></div>

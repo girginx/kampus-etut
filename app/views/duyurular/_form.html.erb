@@ -1,0 +1,20 @@
+<%= render "shared/hatalar", kayit: duyuru %>
+<%= form_with model: duyuru, url: (duyuru.persisted? ? duyuru_path(duyuru) : duyurular_path), scope: :duyuru do |f| %>
+  <% unless duyuru.persisted? %>
+    <div class="mb-3">
+      <%= f.label :bolum_id, "Bölüm", class: "form-label" %>
+      <% bolumler = mevcut_kullanici.admin? ? Bolum.order(:ad) : Bolum.where(id: mevcut_kullanici.bolum_id) %>
+      <%= f.collection_select :bolum_id, bolumler, :id, :ad, {}, class: "form-select" %>
+    </div>
+  <% end %>
+  <div class="mb-3">
+    <%= f.label :baslik, "Başlık", class: "form-label" %>
+    <%= f.text_field :baslik, class: "form-control", required: true, maxlength: 150 %>
+  </div>
+  <div class="mb-3">
+    <%= f.label :icerik, "İçerik", class: "form-label" %>
+    <%= f.text_area :icerik, rows: 5, class: "form-control", required: true %>
+  </div>
+  <%= f.submit(duyuru.persisted? ? "Güncelle" : "Yayınla", class: "btn btn-primary") %>
+  <%= link_to "Vazgeç", duyurular_path, class: "btn btn-link" %>
+<% end %>

@@ -1,0 +1,18 @@
+<%= render "shared/hatalar", kayit: ders %>
+<%= form_with model: ders, url: (ders.persisted? ? ders_path(ders) : dersler_path), scope: :ders do |f| %>
+  <div class="mb-3">
+    <%= f.label :bolum_id, "Bölüm", class: "form-label" %>
+    <% bolumler = mevcut_kullanici.admin? ? Bolum.order(:ad) : Bolum.where(id: mevcut_kullanici.bolum_id) %>
+    <%= f.collection_select :bolum_id, bolumler, :id, :ad, {}, class: "form-select" %>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm-4"><%= f.label :kod, "Ders kodu", class: "form-label" %><%= f.text_field :kod, class: "form-control", required: true, maxlength: 20 %></div>
+    <div class="col-sm-8"><%= f.label :ad, "Ders adı", class: "form-label" %><%= f.text_field :ad, class: "form-control", required: true, maxlength: 150 %></div>
+  </div>
+  <div class="mb-3">
+    <%= f.label :donem, "Dönem", class: "form-label" %>
+    <%= f.select :donem, Ders::DONEMLER.map { |k, v| [v, k] }, {}, class: "form-select" %>
+  </div>
+  <%= f.submit(ders.persisted? ? "Güncelle" : "Kaydet", class: "btn btn-primary") %>
+  <%= link_to "Vazgeç", dersler_path, class: "btn btn-link" %>
+<% end %>

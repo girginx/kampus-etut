@@ -1,0 +1,35 @@
+<% content_for :title, "Duyurular" %>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Bölüm duyuruları</h1>
+  <div class="d-flex gap-2">
+    <%= form_with url: duyurular_path, method: :get, class: "d-flex gap-2" do |f| %>
+      <%= f.select :bolum_id, options_from_collection_for_select(@bolumler, :id, :ad, @secili_bolum.to_i), {}, class: "form-select" %>
+      <%= f.submit "Göster", class: "btn btn-outline-secondary", name: nil %>
+    <% end %>
+    <% if mevcut_kullanici.admin? || mevcut_kullanici.bolum_yetkilisi? %>
+      <%= link_to "+ Duyuru yayınla", new_duyuru_path, class: "btn btn-primary text-nowrap" %>
+    <% end %>
+  </div>
+</div>
+
+<% if @duyurular.any? %>
+  <% @duyurular.each do |d| %>
+    <div class="card mb-3"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <h2 class="h5 mb-1"><%= d.baslik %></h2>
+          <div class="small text-secondary mb-2"><%= d.bolum.ad %> · <%= d.yazar.tam_ad %> · <%= l(d.yayin_tarihi, format: "%d.%m.%Y %H:%M") %></div>
+        </div>
+        <% if mevcut_kullanici.admin? || d.yazar_id == mevcut_kullanici.id %>
+          <div class="d-flex gap-1">
+            <%= link_to "Düzenle", edit_duyuru_path(d), class: "btn btn-sm btn-outline-secondary" %>
+            <%= button_to "Sil", duyuru_path(d), method: :delete, class: "btn btn-sm btn-outline-danger", form: { data: { confirm: "Duyuru silinecek. Emin misiniz?" } } %>
+          </div>
+        <% end %>
+      </div>
+      <p class="mb-0"><%= simple_format(d.icerik) %></p>
+    </div></div>
+  <% end %>
+<% else %>
+  <p class="text-secondary">Bu bölümde duyuru yok.</p>
+<% end %>
