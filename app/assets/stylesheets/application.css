@@ -1,0 +1,5 @@
+.kart-baslik { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--bs-secondary-color); }
+.takvim-gun { min-height: 9rem; }
+.cubuk { height: .6rem; border-radius: .3rem; background: var(--bs-primary); }
+.table td, .table th { vertical-align: middle; }
+@media (min-width: 768px) { .row-cols-md-7 > * { flex: 0 0 auto; width: 14.285714%; } }

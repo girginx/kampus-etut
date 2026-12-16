@@ -1,0 +1,8 @@
+<% if kayit.errors.any? %>
+  <div class="alert alert-danger">
+    <strong>Kaydedilemedi:</strong>
+    <ul class="mb-0">
+      <% kayit.errors.full_messages.each do |m| %><li><%= m %></li><% end %>
+    </ul>
+  </div>
+<% end %>
