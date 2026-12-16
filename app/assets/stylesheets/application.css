@@ -125,3 +125,6 @@ footer.ke-alt { color: var(--ke-gri); font-size: .85rem; }
 .bos-durum { text-align: center; padding: 1.5rem .5rem; }
 .ke-nav .navbar-brand { color: var(--ke-lacivert); }
 .ke-logo img { height: 30px; }
+
+/* Süs daireleri tıklamayı engellemesin (grup sayfasındaki Sil/Düzenle düğmelerinin üstüne taşıyor) */
+.desen, .desen2, .daire { pointer-events: none; }
