@@ -1,0 +1,55 @@
+<% content_for :title, @oturum.konu %>
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <div>
+    <div class="kart-baslik"><%= link_to "#{@grup.ders.kod} · #{@grup.ad}", grup_path(@grup) %></div>
+    <h1 class="h3 mb-1"><%= @oturum.konu %></h1>
+    <p class="text-secondary mb-0">
+      <%= l(@oturum.baslangic, format: "%A %d %B %Y, %H:%M") %> – <%= l(@oturum.bitis, format: "%H:%M") %> · <%= @oturum.konum %> ·
+      <span class="badge text-bg-<%= { "planlandi" => "primary", "tamamlandi" => "success", "iptal" => "secondary" }[@oturum.durum] %>"><%= @oturum.durum_adi %></span>
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    <% if @uye_mi && @oturum.durum == "planlandi" %>
+      <% if @katilim %>
+        <%= button_to "Katılmaktan vazgeç", vazgec_oturum_path(@oturum), method: :delete, class: "btn btn-outline-secondary" %>
+      <% else %>
+        <%= button_to "Katılacağım", katil_oturum_path(@oturum), class: "btn btn-primary" %>
+      <% end %>
+    <% end %>
+    <% if @duzenleyebilir %>
+      <%= link_to "Düzenle", edit_oturum_path(@oturum), class: "btn btn-outline-secondary" %>
+      <%= button_to "Sil", oturum_path(@oturum), method: :delete, class: "btn btn-outline-danger", form: { data: { confirm: "Oturum silinecek. Emin misiniz?" } } %>
+    <% end %>
+  </div>
+</div>
+
+<div class="card"><div class="card-body">
+  <div class="kart-baslik mb-2">Katılımcılar (<%= @katilimlar.size %>)</div>
+  <% if @katilimlar.any? %>
+    <% if @duzenleyebilir %>
+      <%= form_with url: yoklama_oturum_path(@oturum), method: :patch do |f| %>
+        <table class="table table-sm">
+          <thead><tr><th>Ad Soyad</th><th>Yoklama</th></tr></thead>
+          <tbody>
+            <% @katilimlar.each do |k| %>
+              <tr>
+                <td><%= k.kullanici.tam_ad %></td>
+                <td><%= select_tag "yoklama[#{k.kullanici_id}]", options_for_select(OturumKatilim::DURUMLAR.map { |a, b| [b, a] }, k.durum), class: "form-select form-select-sm w-auto" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+        <%= f.submit "Yoklamayı kaydet", class: "btn btn-sm btn-primary" %>
+      <% end %>
+    <% else %>
+      <ul class="list-unstyled mb-0">
+        <% @katilimlar.each do |k| %><li class="py-1"><%= k.kullanici.tam_ad %> <span class="text-secondary small">· <%= k.durum_adi %></span></li><% end %>
+      </ul>
+    <% end %>
+  <% else %>
+    <p class="text-secondary mb-0">Henüz katılımcı yok.</p>
+  <% end %>
+</div></div>
+<% unless @uye_mi %>
+  <p class="small text-secondary mt-2">Bu oturuma yalnızca grubun onaylı üyeleri katılabilir.</p>
+<% end %>

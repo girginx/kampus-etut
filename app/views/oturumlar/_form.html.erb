@@ -1,0 +1,29 @@
+<%= render "shared/hatalar", kayit: oturum %>
+<%= form_with model: oturum, url: (oturum.persisted? ? oturum_path(oturum) : grup_oturumlar_path(grup)), scope: :calisma_oturumu do |f| %>
+  <div class="mb-3">
+    <%= f.label :konu, "Konu", class: "form-label" %>
+    <%= f.text_field :konu, class: "form-control", required: true, maxlength: 150, placeholder: "örn. JOIN türleri pratik" %>
+  </div>
+  <div class="mb-3">
+    <%= f.label :konum, "Konum", class: "form-label" %>
+    <%= f.text_field :konum, class: "form-control", required: true, maxlength: 150, placeholder: "örn. Kütüphane Etüt Odası 3 / Online" %>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm-6">
+      <%= f.label :baslangic, "Başlangıç", class: "form-label" %>
+      <%= f.datetime_field :baslangic, value: oturum.baslangic&.strftime("%Y-%m-%dT%H:%M"), class: "form-control", required: true %>
+    </div>
+    <div class="col-sm-6">
+      <%= f.label :bitis, "Bitiş", class: "form-label" %>
+      <%= f.datetime_field :bitis, value: oturum.bitis&.strftime("%Y-%m-%dT%H:%M"), class: "form-control", required: true %>
+    </div>
+  </div>
+  <% if oturum.persisted? %>
+    <div class="mb-3">
+      <%= f.label :durum, "Durum", class: "form-label" %>
+      <%= f.select :durum, CalismaOturumu::DURUMLAR.map { |k, v| [v, k] }, {}, class: "form-select" %>
+    </div>
+  <% end %>
+  <%= f.submit(oturum.persisted? ? "Güncelle" : "Oturumu planla", class: "btn btn-primary") %>
+  <%= link_to "Vazgeç", (oturum.persisted? ? oturum_path(oturum) : grup_path(grup)), class: "btn btn-link" %>
+<% end %>

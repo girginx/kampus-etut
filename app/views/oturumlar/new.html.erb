@@ -1,0 +1,7 @@
+<% content_for :title, "Oturum planla" %>
+<div class="row justify-content-center"><div class="col-lg-7">
+  <div class="kart-baslik"><%= @grup.ders.kod %> · <%= @grup.ad %></div>
+  <h1 class="h3 mb-3">Oturum planla</h1>
+  <div class="card"><div class="card-body"><%= render "form", oturum: @oturum, grup: @grup %></div></div>
+  <p class="small text-secondary mt-2">Aynı grubun saatleri çakışan iki oturumu olamaz; oturum en fazla 6 saat sürebilir.</p>
+</div></div>
