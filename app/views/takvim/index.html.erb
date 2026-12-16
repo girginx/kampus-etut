@@ -1,0 +1,31 @@
+<% content_for :title, "Haftalık takvim" %>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-0">Haftalık çalışma takvimim</h1>
+    <div class="text-secondary"><%= l(@gunler.first, format: "%d %B") %> – <%= l(@gunler.last, format: "%d %B %Y") %></div>
+  </div>
+  <div class="btn-group">
+    <%= link_to "← Önceki", takvim_path(hafta: @hafta - 1), class: "btn btn-outline-secondary" %>
+    <%= link_to "Bu hafta", takvim_path, class: "btn btn-outline-secondary" %>
+    <%= link_to "Sonraki →", takvim_path(hafta: @hafta + 1), class: "btn btn-outline-secondary" %>
+  </div>
+</div>
+<div class="row row-cols-1 row-cols-md-7 g-2">
+  <% @gunler.each do |gun| %>
+    <div class="col">
+      <div class="card takvim-gun h-100 <%= "border-primary" if gun == Date.current %>">
+        <div class="card-header small fw-semibold"><%= l(gun, format: "%a %d.%m") %></div>
+        <div class="card-body p-2">
+          <% (@gune_gore[gun] || []).each do |o| %>
+            <%= link_to oturum_path(o), class: "d-block text-decoration-none mb-2 p-2 rounded bg-primary-subtle" do %>
+              <div class="small fw-semibold text-body"><%= l(o.baslangic, format: "%H:%M") %>–<%= l(o.bitis, format: "%H:%M") %></div>
+              <div class="small text-body"><%= o.konu %></div>
+              <div class="small text-secondary"><%= o.grup.ders.kod %> · <%= o.konum %></div>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+<p class="small text-secondary mt-3">Takvim, onaylı üyesi olduğun grupların oturumlarından otomatik oluşturulur.</p>

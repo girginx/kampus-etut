@@ -1,0 +1,43 @@
+<% content_for :title, "İstatistik" %>
+<h1 class="h3 mb-4">İstatistik</h1>
+<div class="row g-3 mb-4">
+  <div class="col-sm-4"><div class="card"><div class="card-body"><div class="kart-baslik">Aktif grup</div><div class="display-6"><%= @ozet[:grup] %></div></div></div></div>
+  <div class="col-sm-4"><div class="card"><div class="card-body"><div class="kart-baslik">Gruplardaki öğrenci</div><div class="display-6"><%= @ozet[:uye] %></div></div></div></div>
+  <div class="col-sm-4"><div class="card"><div class="card-body"><div class="kart-baslik">Yaklaşan oturum</div><div class="display-6"><%= @ozet[:oturum] %></div></div></div></div>
+</div>
+
+<div class="card mb-4"><div class="card-body">
+  <h2 class="h5">En çok çalışma grubu olan dersler</h2>
+  <p class="small text-secondary">JOIN + GROUP BY ile hesaplanır: her ders için aktif grup sayısı ve gruplardaki onaylı üye sayısı.</p>
+  <% en_cok = [@dersler.map(&:grup_sayisi).max.to_i, 1].max %>
+  <table class="table">
+    <thead><tr><th>Ders</th><th>Bölüm</th><th class="text-end">Grup</th><th style="width: 30%"></th><th class="text-end">Onaylı üye</th></tr></thead>
+    <tbody>
+      <% @dersler.each do |d| %>
+        <tr>
+          <td><%= link_to "#{d.kod} · #{d.ad}", gruplar_path(ders_id: d.id) %></td>
+          <td class="small text-secondary"><%= d.bolum_adi %></td>
+          <td class="text-end fw-semibold"><%= d.grup_sayisi %></td>
+          <td><div class="cubuk" style="width: <%= (100.0 * d.grup_sayisi / en_cok).round %>%"></div></td>
+          <td class="text-end"><%= d.uye_sayisi %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div></div>
+
+<div class="card"><div class="card-body">
+  <h2 class="h5">Tamamlanan oturumlarda katılım oranı</h2>
+  <% if @katilim.any? %>
+    <table class="table mb-0">
+      <thead><tr><th>Grup</th><th class="text-end">Katılan / Kayıtlı</th><th class="text-end">Oran</th></tr></thead>
+      <tbody>
+        <% @katilim.each do |k| %>
+          <tr><td><%= link_to k.ad, grup_path(k.id) %></td><td class="text-end"><%= k.katilan %> / <%= k.kayitli %></td><td class="text-end">%<%= (100.0 * k.katilan / k.kayitli).round %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="text-secondary mb-0">Henüz tamamlanmış oturum yok.</p>
+  <% end %>
+</div></div>

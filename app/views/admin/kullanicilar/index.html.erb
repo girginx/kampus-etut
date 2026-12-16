@@ -1,0 +1,26 @@
+<% content_for :title, "Kullanıcılar" %>
+<h1 class="h3 mb-3">Kullanıcılar ve roller</h1>
+<div class="card"><div class="card-body p-0">
+  <table class="table mb-0">
+    <thead><tr><th>Ad Soyad</th><th>E-posta</th><th>Bölüm</th><th>Rol</th></tr></thead>
+    <tbody>
+      <% @kullanicilar.each do |k| %>
+        <tr>
+          <td><%= k.tam_ad %></td>
+          <td class="small"><%= k.email %></td>
+          <td class="small"><%= k.bolum.ad %></td>
+          <td>
+            <% if k == mevcut_kullanici %>
+              <%= k.rol_adi %>
+            <% else %>
+              <%= form_with url: admin_kullanici_path(k), method: :patch, class: "d-flex gap-1" do |f| %>
+                <%= f.select :rol, Kullanici::ROL_ADLARI.map { |a, b| [b, a] }, { selected: k.rol }, class: "form-select form-select-sm w-auto" %>
+                <%= f.submit "Kaydet", class: "btn btn-sm btn-outline-primary" %>
+              <% end %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div></div>
