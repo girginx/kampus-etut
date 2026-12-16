@@ -1,0 +1,87 @@
+<% content_for :title, "Yönetim paneli" %>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+  <div class="d-flex align-items-end gap-3">
+    <%= image_tag "maskot/grafik.png", alt: "Grafik gösteren baykuş maskot", class: "maskot-baslik" %>
+    <div>
+      <div class="kart-baslik">Admin</div>
+      <h1 class="h2 mb-0">Yönetim paneli</h1>
+    </div>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <%= link_to "Kullanıcılar ve roller", admin_kullanicilar_path, class: "btn btn-primary" %>
+    <%= link_to "Dersler", dersler_path, class: "btn btn-outline-secondary" %>
+    <%= link_to "Duyurular", duyurular_path, class: "btn btn-outline-secondary" %>
+    <%= link_to "İstatistik", istatistik_path, class: "btn btn-outline-secondary" %>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <% @sayilar.each do |ad, sayi| %>
+    <div class="col-6 col-md-4 col-xl-2">
+      <div class="card h-100"><div class="card-body">
+        <div class="kart-baslik"><%= ad %></div>
+        <div class="istatistik-sayi"><%= sayi %></div>
+      </div></div>
+    </div>
+  <% end %>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card mb-4"><div class="card-body p-4">
+      <h2 class="h5 mb-3">Onay bekleyen başvurular</h2>
+      <% if @bekleyenler.any? %>
+        <% @bekleyenler.each do |b| %>
+          <div class="d-flex align-items-center gap-2 py-2 border-bottom">
+            <%= avatar(b.kullanici) %>
+            <div class="flex-grow-1 lh-sm">
+              <div class="fw-bold"><%= b.kullanici.tam_ad %></div>
+              <div class="small text-secondary"><%= b.grup.ders.kod %> · <%= link_to b.grup.ad, grup_path(b.grup) %> · <%= l(b.basvuru_tarihi, format: "%d.%m %H:%M") %></div>
+            </div>
+            <%= button_to "Onayla", grup_uyelik_path(b.grup, b.kullanici_id), method: :patch, params: { karar: "onaylandi" }, class: "btn btn-sm btn-success" %>
+            <%= button_to "Reddet", grup_uyelik_path(b.grup, b.kullanici_id), method: :patch, params: { karar: "reddedildi" }, class: "btn btn-sm btn-outline-secondary" %>
+          </div>
+        <% end %>
+      <% else %>
+        <p class="text-secondary mb-0">Bekleyen başvuru yok.</p>
+      <% end %>
+    </div></div>
+
+    <div class="card"><div class="card-body p-4">
+      <h2 class="h5 mb-3">En dolu gruplar</h2>
+      <% @dolu_gruplar.each do |g| %>
+        <% oran = (100.0 * g.uye_sayisi / g.kapasite).round %>
+        <div class="py-2">
+          <div class="d-flex justify-content-between small mb-1">
+            <span><span class="fw-bold"><%= link_to g.ad, grup_path(g.id) %></span> <span class="text-secondary"><%= g.ders_kodu %></span></span>
+            <span class="fw-semibold"><%= g.uye_sayisi %> / <%= g.kapasite %></span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="<%= g.ad %> doluluk"><div class="progress-bar" style="width: <%= oran %>%"></div></div>
+        </div>
+      <% end %>
+    </div></div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card mb-4"><div class="card-body p-4">
+      <h2 class="h5 mb-3">Rollere göre kullanıcılar</h2>
+      <% Kullanici::ROL_ADLARI.each do |rol, ad| %>
+        <div class="d-flex justify-content-between py-1"><span><%= ad %></span><span class="fw-bold"><%= @rollere_gore[rol].to_i %></span></div>
+      <% end %>
+    </div></div>
+
+    <div class="card"><div class="card-body p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">Son kayıt olanlar</h2>
+        <%= link_to "Tümü →", admin_kullanicilar_path, class: "small fw-bold" %>
+      </div>
+      <% @son_kullanicilar.each do |k| %>
+        <div class="d-flex align-items-center gap-2 py-1">
+          <%= avatar(k) %>
+          <div class="flex-grow-1 lh-sm"><div class="fw-bold"><%= k.tam_ad %></div><div class="small text-secondary"><%= k.bolum.ad %></div></div>
+          <span class="rozet <%= k.admin? ? "rozet-dolu" : (k.bolum_yetkilisi? ? "rozet-bekle" : "rozet-planlandi") %>"><%= k.rol_adi %></span>
+        </div>
+      <% end %>
+    </div></div>
+  </div>
+</div>

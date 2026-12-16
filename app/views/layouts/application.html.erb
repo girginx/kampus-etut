@@ -30,7 +30,7 @@
             <li class="nav-item"><%= link_to "Dersler", dersler_path, class: "nav-link #{"active" if current_page?(dersler_path)}" %></li>
             <li class="nav-item"><%= link_to "İstatistik", istatistik_path, class: "nav-link #{"active" if current_page?(istatistik_path)}" %></li>
             <% if mevcut_kullanici.admin? %>
-              <li class="nav-item"><%= link_to "Kullanıcılar", admin_kullanicilar_path, class: "nav-link #{"active" if current_page?(admin_kullanicilar_path)}" %></li>
+              <li class="nav-item"><%= link_to "Yönetim", admin_root_path, class: "nav-link #{"active" if request.path.start_with?("/admin")}" %></li>
             <% end %>
           </ul>
           <div class="d-flex align-items-center gap-2 me-3">

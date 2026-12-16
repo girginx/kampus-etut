@@ -99,7 +99,7 @@ cd kampus-etut
 bundle install
 bin/rails db:create db:migrate db:seed   # şemayı ve örnek veriyi kurar
 bin/rails server                          # http://localhost:3000
-bin/rails test                            # 26 entegrasyon testi
+bin/rails test                            # 27 entegrasyon testi
 ```
 
 Demo hesaplar (şifre `Demo1234!`): `mehmet.yilmaz@ogr.kampus.edu.tr` (öğrenci, grup yöneticisi),

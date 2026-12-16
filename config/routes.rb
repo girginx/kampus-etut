@@ -30,6 +30,7 @@ Rails.application.routes.draw do
   get "takvim" => "takvim#index", as: :takvim
 
   namespace :admin do
+    root "panel#index"
     resources :kullanicilar, only: [:index, :update]
   end
 

@@ -28,6 +28,17 @@ class KimlikDogrulamaTest < ActionDispatch::IntegrationTest
     assert_redirected_to giris_path
   end
 
+  test "admin yönetim paneline girer, öğrenci giremez" do
+    giris_yap "admin@kampus.edu.tr"
+    get admin_root_path
+    assert_response :success
+    assert_select "h1", "Yönetim paneli"
+    delete cikis_path
+    giris_yap "mehmet.yilmaz@ogr.kampus.edu.tr"
+    get admin_root_path
+    assert_response :redirect
+  end
+
   test "öğrenci admin sayfasına giremez" do
     giris_yap "mehmet.yilmaz@ogr.kampus.edu.tr"
     get admin_kullanicilar_path
