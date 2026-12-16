@@ -1,0 +1,30 @@
+digraph ER {
+  graph [rankdir=LR, splines=spline, nodesep=0.7, ranksep=1.0, bgcolor="white", pad=0.3, fontname="DejaVu Sans"];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#3b4a63", penwidth=1.4, arrowsize=0.9];
+  bolum [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3b4a63">
+    <TR><TD BGCOLOR="#1f6f78" ALIGN="CENTER"><FONT COLOR="white"><B>bolum</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK id</B></TD></TR><TR><TD ALIGN="LEFT">ad  UQ</TD></TR><TR><TD ALIGN="LEFT">fakulte</TD></TR></TABLE>>];
+  kullanici [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3b4a63">
+    <TR><TD BGCOLOR="#1f6f78" ALIGN="CENTER"><FONT COLOR="white"><B>kullanici</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK id</B></TD></TR><TR><TD ALIGN="LEFT"><I>FK bolum_id</I></TD></TR><TR><TD ALIGN="LEFT">ad, soyad</TD></TR><TR><TD ALIGN="LEFT">email  UQ</TD></TR><TR><TD ALIGN="LEFT">sifre_hash  (bcrypt)</TD></TR><TR><TD ALIGN="LEFT">rol  ogrenci|bolum_yetkilisi|admin</TD></TR><TR><TD ALIGN="LEFT">olusturma_tarihi</TD></TR></TABLE>>];
+  ders [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3b4a63">
+    <TR><TD BGCOLOR="#1f6f78" ALIGN="CENTER"><FONT COLOR="white"><B>ders</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK id</B></TD></TR><TR><TD ALIGN="LEFT"><I>FK bolum_id</I></TD></TR><TR><TD ALIGN="LEFT">kod  UQ</TD></TR><TR><TD ALIGN="LEFT">ad</TD></TR><TR><TD ALIGN="LEFT">donem</TD></TR></TABLE>>];
+  calisma_grubu [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3b4a63">
+    <TR><TD BGCOLOR="#c8553d" ALIGN="CENTER"><FONT COLOR="white"><B>calisma_grubu</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK id</B></TD></TR><TR><TD ALIGN="LEFT"><I>FK ders_id</I></TD></TR><TR><TD ALIGN="LEFT"><I>FK olusturan_id</I></TD></TR><TR><TD ALIGN="LEFT">ad  (UQ ders_id+ad)</TD></TR><TR><TD ALIGN="LEFT">aciklama</TD></TR><TR><TD ALIGN="LEFT">kapasite  2–30</TD></TR><TR><TD ALIGN="LEFT">durum  aktif|arsiv</TD></TR></TABLE>>];
+  grup_uyesi [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3b4a63">
+    <TR><TD BGCOLOR="#8a6a1f" ALIGN="CENTER"><FONT COLOR="white"><B>grup_uyesi</B>  (N:N)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK FK grup_id</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK FK kullanici_id</B></TD></TR><TR><TD ALIGN="LEFT">rol  yonetici|uye</TD></TR><TR><TD ALIGN="LEFT">durum  beklemede|onaylandi|…</TD></TR><TR><TD ALIGN="LEFT">basvuru_tarihi, karar_tarihi</TD></TR></TABLE>>];
+  calisma_oturumu [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3b4a63">
+    <TR><TD BGCOLOR="#c8553d" ALIGN="CENTER"><FONT COLOR="white"><B>calisma_oturumu</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK id</B></TD></TR><TR><TD ALIGN="LEFT"><I>FK grup_id</I></TD></TR><TR><TD ALIGN="LEFT"><I>FK olusturan_id</I></TD></TR><TR><TD ALIGN="LEFT">konu, konum</TD></TR><TR><TD ALIGN="LEFT">baslangic, bitis</TD></TR><TR><TD ALIGN="LEFT">durum  planlandi|tamamlandi|iptal</TD></TR></TABLE>>];
+  oturum_katilim [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3b4a63">
+    <TR><TD BGCOLOR="#8a6a1f" ALIGN="CENTER"><FONT COLOR="white"><B>oturum_katilim</B>  (N:N)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK FK oturum_id</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK FK kullanici_id</B></TD></TR><TR><TD ALIGN="LEFT">durum  katilacak|katildi|gelmedi</TD></TR><TR><TD ALIGN="LEFT">kayit_tarihi</TD></TR></TABLE>>];
+  duyuru [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3b4a63">
+    <TR><TD BGCOLOR="#1f6f78" ALIGN="CENTER"><FONT COLOR="white"><B>duyuru</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK id</B></TD></TR><TR><TD ALIGN="LEFT"><I>FK bolum_id</I></TD></TR><TR><TD ALIGN="LEFT"><I>FK yazar_id</I></TD></TR><TR><TD ALIGN="LEFT">baslik, icerik</TD></TR><TR><TD ALIGN="LEFT">yayin_tarihi</TD></TR></TABLE>>];
+  {rank=same; ders; kullanici;}
+  {rank=same; calisma_grubu; duyuru;}
+  {rank=same; grup_uyesi; calisma_oturumu;}
+  edge [dir=both, arrowtail=teetee, arrowhead=crowodot];
+  bolum -> kullanici [xlabel="1:N"]; bolum -> ders [xlabel="1:N"]; bolum -> duyuru [xlabel="1:N"];
+  ders -> calisma_grubu [xlabel="1:N"]; calisma_grubu -> grup_uyesi [xlabel="1:N"]; kullanici -> grup_uyesi [xlabel="1:N"];
+  calisma_grubu -> calisma_oturumu [xlabel="1:N"]; calisma_oturumu -> oturum_katilim [xlabel="1:N"]; kullanici -> oturum_katilim [xlabel="1:N"];
+  edge [style=dashed, color="#8892a6"];
+  kullanici -> calisma_grubu [xlabel="oluşturur"]; kullanici -> calisma_oturumu [xlabel="oluşturur"]; kullanici -> duyuru [xlabel="yazar"];
+}
