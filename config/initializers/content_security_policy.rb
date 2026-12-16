@@ -4,9 +4,9 @@ Rails.application.configure do
   config.content_security_policy do |policy|
     policy.default_src :self
     policy.script_src  :self, "https://cdn.jsdelivr.net"
-    policy.style_src   :self, "https://cdn.jsdelivr.net", :unsafe_inline
+    policy.style_src   :self, "https://cdn.jsdelivr.net", "https://fonts.googleapis.com", :unsafe_inline
     policy.img_src     :self, :data
-    policy.font_src    :self, "https://cdn.jsdelivr.net"
+    policy.font_src    :self, "https://cdn.jsdelivr.net", "https://fonts.gstatic.com"
     policy.object_src  :none
     policy.frame_ancestors :none
     policy.base_uri    :self

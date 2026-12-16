@@ -1,9 +1,9 @@
 <% content_for :title, "İstatistik" %>
 <h1 class="h3 mb-4">İstatistik</h1>
 <div class="row g-3 mb-4">
-  <div class="col-sm-4"><div class="card"><div class="card-body"><div class="kart-baslik">Aktif grup</div><div class="display-6"><%= @ozet[:grup] %></div></div></div></div>
-  <div class="col-sm-4"><div class="card"><div class="card-body"><div class="kart-baslik">Gruplardaki öğrenci</div><div class="display-6"><%= @ozet[:uye] %></div></div></div></div>
-  <div class="col-sm-4"><div class="card"><div class="card-body"><div class="kart-baslik">Yaklaşan oturum</div><div class="display-6"><%= @ozet[:oturum] %></div></div></div></div>
+  <div class="col-sm-4"><div class="card"><div class="card-body"><div class="kart-baslik">Aktif grup</div><div class="istatistik-sayi"><%= @ozet[:grup] %></div></div></div></div>
+  <div class="col-sm-4"><div class="card"><div class="card-body"><div class="kart-baslik">Gruplardaki öğrenci</div><div class="istatistik-sayi"><%= @ozet[:uye] %></div></div></div></div>
+  <div class="col-sm-4"><div class="card"><div class="card-body"><div class="kart-baslik">Yaklaşan oturum</div><div class="istatistik-sayi"><%= @ozet[:oturum] %></div></div></div></div>
 </div>
 
 <div class="card mb-4"><div class="card-body">

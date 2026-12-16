@@ -1,67 +1,83 @@
 <% content_for :title, "Panel" %>
-<h1 class="h3 mb-4">Merhaba, <%= mevcut_kullanici.ad %></h1>
-
-<% if @bekleyen_basvurular.any? %>
-  <div class="card mb-4 border-warning">
-    <div class="card-body">
-      <div class="kart-baslik mb-2">Onay bekleyen başvurular (<%= @bekleyen_basvurular.size %>)</div>
-      <ul class="list-unstyled mb-0">
-        <% @bekleyen_basvurular.each do |b| %>
-          <li class="py-1"><strong><%= b.kullanici.tam_ad %></strong> → <%= link_to b.grup.ad, grup_path(b.grup) %></li>
-        <% end %>
-      </ul>
+<div class="hero mb-4">
+  <span class="daire" style="width:240px;height:240px;right:-60px;top:-90px"></span>
+  <span class="daire" style="width:140px;height:140px;right:180px;bottom:-70px"></span>
+  <div class="position-relative">
+    <div class="small fw-bold text-uppercase opacity-75"><%= l(Date.current, format: "%A, %d %B") %></div>
+    <h1 class="display-6 mt-1 mb-2">Merhaba <%= mevcut_kullanici.ad %>! 👋</h1>
+    <p class="mb-3 opacity-90">Önümüzdeki 7 günde <strong><%= @yaklasan.size %> çalışma oturumun</strong> var<% if @bekleyen_basvurular.any? %>, <strong><%= @bekleyen_basvurular.size %> başvuru</strong> onayını bekliyor<% end %>.</p>
+    <div class="d-flex flex-wrap gap-2">
+      <%= link_to "Grup keşfet", gruplar_path, class: "btn btn-light" %>
+      <%= link_to "+ Yeni grup kur", new_grup_path, class: "btn btn-outline-light" %>
     </div>
   </div>
+</div>
+
+<% if @bekleyen_basvurular.any? %>
+  <div class="card mb-4" style="border-color:#f6d9a8"><div class="card-body">
+    <div class="kart-baslik mb-2">Onay bekleyen başvurular</div>
+    <% @bekleyen_basvurular.each do |b| %>
+      <div class="d-flex align-items-center gap-2 py-1">
+        <%= avatar(b.kullanici) %>
+        <span><strong><%= b.kullanici.tam_ad %></strong> → <%= link_to b.grup.ad, grup_path(b.grup), class: "fw-semibold" %></span>
+        <span class="rozet rozet-bekle ms-auto">Beklemede</span>
+      </div>
+    <% end %>
+  </div></div>
 <% end %>
 
 <div class="row g-4">
   <div class="col-lg-7">
-    <div class="card h-100"><div class="card-body">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <div class="kart-baslik">Önümüzdeki 7 gün</div>
-        <%= link_to "Haftalık takvim →", takvim_path, class: "small" %>
+    <div class="card h-100"><div class="card-body p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">Yaklaşan oturumlarım</h2>
+        <%= link_to "Haftalık takvim →", takvim_path, class: "small fw-bold" %>
       </div>
       <% if @yaklasan.any? %>
-        <ul class="list-group list-group-flush">
-          <% @yaklasan.each do |o| %>
-            <li class="list-group-item px-0">
-              <div class="fw-semibold"><%= link_to o.konu, oturum_path(o) %></div>
-              <div class="small text-secondary"><%= l(o.baslangic, format: "%A %d %B, %H:%M") %> · <%= o.konum %> · <%= o.grup.ders.kod %> / <%= o.grup.ad %></div>
-            </li>
+        <% @yaklasan.each do |o| %>
+          <%= link_to oturum_path(o), class: "d-flex gap-3 align-items-center text-decoration-none text-body py-2 border-bottom" do %>
+            <div class="oturum-tarih"><div class="gun"><%= o.baslangic.day %></div><div class="ay"><%= l(o.baslangic, format: "%b") %></div></div>
+            <div class="flex-grow-1">
+              <div class="fw-bold"><%= o.konu %></div>
+              <div class="small text-secondary"><%= l(o.baslangic, format: "%A %H:%M") %> · <%= o.konum %></div>
+            </div>
+            <span class="rozet <%= ders_rengi(o.grup.ders_id) %>" style="background:linear-gradient(135deg,var(--t1),var(--t2));color:#fff"><%= o.grup.ders.kod %></span>
           <% end %>
-        </ul>
+        <% end %>
       <% else %>
         <p class="text-secondary mb-0">Önümüzdeki 7 günde planlanmış oturumun yok. <%= link_to "Gruplara göz at", gruplar_path %>.</p>
       <% end %>
     </div></div>
   </div>
   <div class="col-lg-5">
-    <div class="card mb-4"><div class="card-body">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <div class="kart-baslik">Gruplarım</div>
-        <%= link_to "+ Yeni grup", new_grup_path, class: "small" %>
+    <div class="card mb-4"><div class="card-body p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">Gruplarım</h2>
+        <%= link_to "+ Yeni grup", new_grup_path, class: "small fw-bold" %>
       </div>
       <% if @uyelikler.any? %>
-        <ul class="list-unstyled mb-0">
-          <% @uyelikler.each do |u| %>
-            <li class="py-1 d-flex justify-content-between">
-              <span><%= link_to u.grup.ad, grup_path(u.grup) %> <span class="text-secondary small"><%= u.grup.ders.kod %></span></span>
-              <span class="badge text-bg-<%= u.durum == "onaylandi" ? (u.rol == "yonetici" ? "primary" : "success") : "secondary" %>"><%= u.rol == "yonetici" ? "Yönetici" : u.durum_adi %></span>
-            </li>
-          <% end %>
-        </ul>
+        <% @uyelikler.each do |u| %>
+          <div class="d-flex align-items-center gap-2 py-2">
+            <span class="avatar <%= ders_rengi(u.grup.ders_id) %>" style="border-radius:.7rem;width:38px;height:38px"><%= u.grup.ders.kod.last(3) %></span>
+            <div class="flex-grow-1 lh-sm"><%= link_to u.grup.ad, grup_path(u.grup), class: "fw-bold text-body text-decoration-none" %><div class="small text-secondary"><%= u.grup.ders.ad %></div></div>
+            <% if u.rol == "yonetici" %><span class="rozet rozet-yonetici">Yönetici</span>
+            <% elsif u.durum == "onaylandi" %><span class="rozet rozet-yer">Üye</span>
+            <% elsif u.durum == "beklemede" %><span class="rozet rozet-bekle">Beklemede</span>
+            <% else %><span class="rozet rozet-iptal"><%= u.durum_adi %></span><% end %>
+          </div>
+        <% end %>
       <% else %>
         <p class="text-secondary mb-0">Henüz bir gruba katılmadın.</p>
       <% end %>
     </div></div>
-    <div class="card"><div class="card-body">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <div class="kart-baslik">Bölüm duyuruları</div>
-        <%= link_to "Tümü →", duyurular_path, class: "small" %>
+    <div class="card"><div class="card-body p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">Bölüm duyuruları</h2>
+        <%= link_to "Tümü →", duyurular_path, class: "small fw-bold" %>
       </div>
       <% if @duyurular.any? %>
         <% @duyurular.each do |d| %>
-          <div class="py-1"><div class="fw-semibold"><%= d.baslik %></div><div class="small text-secondary"><%= d.icerik.truncate(90) %></div></div>
+          <div class="py-2 ps-3 mb-2" style="border-left:3px solid #f59e42"><div class="fw-bold"><%= d.baslik %></div><div class="small text-secondary"><%= d.icerik.truncate(90) %></div></div>
         <% end %>
       <% else %>
         <p class="text-secondary mb-0">Bölümünde duyuru yok.</p>

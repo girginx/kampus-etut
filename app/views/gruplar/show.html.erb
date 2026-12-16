@@ -1,54 +1,67 @@
 <% content_for :title, @grup.ad %>
 <% dolu = @onayli_uyeler.size %>
-<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-  <div>
-    <div class="kart-baslik"><%= @grup.ders.kod %> · <%= @grup.ders.ad %></div>
-    <h1 class="h3 mb-1"><%= @grup.ad %> <% if @grup.durum == "arsiv" %><span class="badge text-bg-secondary">Arşiv</span><% end %></h1>
-    <p class="text-secondary mb-0"><%= @grup.aciklama %></p>
+<div class="card mb-4 overflow-hidden">
+  <div class="grup-bant <%= ders_rengi(@grup.ders_id) %>" style="height:auto;padding:1.6rem 1.8rem">
+    <span class="desen" style="width:180px;height:180px;right:-40px;bottom:-80px"></span><span class="desen2"></span>
+    <div class="position-relative d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <div class="small fw-bold text-uppercase opacity-90"><%= @grup.ders.kod %> · <%= @grup.ders.ad %></div>
+        <h1 class="h2 text-white mb-1"><%= @grup.ad %> <% if @grup.durum == "arsiv" %><span class="rozet rozet-iptal align-middle">Arşiv</span><% end %></h1>
+        <div class="opacity-90"><%= @grup.aciklama %></div>
+      </div>
+      <div class="avatar-yigini d-flex">
+        <% @onayli_uyeler.first(5).each do |u| %><%= avatar(u.kullanici, boyut: "buyuk") %><% end %>
+      </div>
+    </div>
   </div>
-  <div class="d-flex gap-2">
-    <% if @uyelik.nil? || @uyelik.durum.in?(%w[reddedildi ayrildi]) %>
-      <%= button_to "Gruba katılma talebi gönder", basvur_grup_path(@grup), class: "btn btn-primary", disabled: dolu >= @grup.kapasite %>
-    <% elsif @uyelik.durum == "beklemede" %>
-      <span class="btn btn-outline-secondary disabled">Talebin onay bekliyor</span>
-    <% elsif @uyelik.rol == "uye" %>
-      <%= button_to "Gruptan ayrıl", ayril_grup_path(@grup), method: :delete, class: "btn btn-outline-danger", form: { data: { confirm: "Gruptan ayrılmak istediğinize emin misiniz?" } } %>
-    <% end %>
-    <% if @yonetebilir %>
-      <%= link_to "Düzenle", edit_grup_path(@grup), class: "btn btn-outline-secondary" %>
-      <%= button_to "Sil", grup_path(@grup), method: :delete, class: "btn btn-outline-danger", form: { data: { confirm: "Grup, üyelikleri ve oturumlarıyla birlikte silinecek. Emin misiniz?" } } %>
-    <% end %>
+  <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div class="d-flex align-items-center gap-3">
+      <span class="fw-bold"><%= dolu %> / <%= @grup.kapasite %> üye</span>
+      <span class="rozet <%= dolu >= @grup.kapasite ? "rozet-dolu" : "rozet-yer" %>"><%= dolu >= @grup.kapasite ? "Grup dolu" : "#{@grup.kapasite - dolu} kişilik yer var" %></span>
+    </div>
+    <div class="d-flex gap-2">
+      <% if @uyelik.nil? || @uyelik.durum.in?(%w[reddedildi ayrildi]) %>
+        <%= button_to "Gruba katılma talebi gönder", basvur_grup_path(@grup), class: "btn btn-primary", disabled: dolu >= @grup.kapasite %>
+      <% elsif @uyelik.durum == "beklemede" %>
+        <span class="rozet rozet-bekle py-2 px-3">Talebin onay bekliyor</span>
+      <% elsif @uyelik.rol == "uye" %>
+        <%= button_to "Gruptan ayrıl", ayril_grup_path(@grup), method: :delete, class: "btn btn-outline-secondary", form: { data: { confirm: "Gruptan ayrılmak istediğinize emin misiniz?" } } %>
+      <% end %>
+      <% if @yonetebilir %>
+        <%= link_to "Düzenle", edit_grup_path(@grup), class: "btn btn-outline-secondary" %>
+        <%= button_to "Sil", grup_path(@grup), method: :delete, class: "btn btn-outline-primary", form: { data: { confirm: "Grup, üyelikleri ve oturumlarıyla birlikte silinecek. Emin misiniz?" } } %>
+      <% end %>
+    </div>
   </div>
 </div>
 
 <div class="row g-4">
   <div class="col-lg-5">
-    <div class="card mb-4"><div class="card-body">
-      <div class="kart-baslik mb-2">Üyeler · <%= dolu %> / <%= @grup.kapasite %></div>
+    <div class="card mb-4"><div class="card-body p-4">
+      <h2 class="h5">Üyeler</h2>
       <div class="progress mb-3" role="progressbar" aria-label="Doluluk"><div class="progress-bar" style="width: <%= (100.0 * dolu / @grup.kapasite).round %>%"></div></div>
-      <ul class="list-unstyled mb-0">
-        <% @onayli_uyeler.each do |u| %>
-          <li class="py-1 d-flex justify-content-between align-items-center">
-            <span><%= u.kullanici.tam_ad %> <% if u.rol == "yonetici" %><span class="badge text-bg-primary">Yönetici</span><% end %></span>
-            <% if @yonetebilir && u.rol == "uye" %>
-              <%= button_to "Çıkar", grup_uyelik_path(@grup, u.kullanici_id), method: :patch, params: { karar: "ayrildi" }, class: "btn btn-sm btn-link text-danger p-0" %>
-            <% end %>
-          </li>
-        <% end %>
-      </ul>
+      <% @onayli_uyeler.each do |u| %>
+        <div class="d-flex align-items-center gap-2 py-1">
+          <%= avatar(u.kullanici) %>
+          <span class="flex-grow-1"><%= u.kullanici.tam_ad %></span>
+          <% if u.rol == "yonetici" %><span class="rozet rozet-yonetici">Yönetici</span><% end %>
+          <% if @yonetebilir && u.rol == "uye" %>
+            <%= button_to "Çıkar", grup_uyelik_path(@grup, u.kullanici_id), method: :patch, params: { karar: "ayrildi" }, class: "btn btn-sm btn-link text-danger p-0" %>
+          <% end %>
+        </div>
+      <% end %>
     </div></div>
 
     <% if @yonetebilir %>
-      <div class="card"><div class="card-body">
-        <div class="kart-baslik mb-2">Bekleyen başvurular</div>
+      <div class="card"><div class="card-body p-4">
+        <h2 class="h5">Bekleyen başvurular</h2>
         <% if @bekleyenler.any? %>
           <% @bekleyenler.each do |b| %>
-            <div class="d-flex justify-content-between align-items-center py-1">
-              <span><%= b.kullanici.tam_ad %></span>
-              <span class="d-flex gap-1">
-                <%= button_to "Onayla", grup_uyelik_path(@grup, b.kullanici_id), method: :patch, params: { karar: "onaylandi" }, class: "btn btn-sm btn-success" %>
-                <%= button_to "Reddet", grup_uyelik_path(@grup, b.kullanici_id), method: :patch, params: { karar: "reddedildi" }, class: "btn btn-sm btn-outline-danger" %>
-              </span>
+            <div class="d-flex align-items-center gap-2 py-1">
+              <%= avatar(b.kullanici) %>
+              <span class="flex-grow-1"><%= b.kullanici.tam_ad %></span>
+              <%= button_to "Onayla", grup_uyelik_path(@grup, b.kullanici_id), method: :patch, params: { karar: "onaylandi" }, class: "btn btn-sm btn-success" %>
+              <%= button_to "Reddet", grup_uyelik_path(@grup, b.kullanici_id), method: :patch, params: { karar: "reddedildi" }, class: "btn btn-sm btn-outline-secondary" %>
             </div>
           <% end %>
         <% else %>
@@ -59,27 +72,24 @@
   </div>
 
   <div class="col-lg-7">
-    <div class="card"><div class="card-body">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <div class="kart-baslik">Çalışma oturumları</div>
+    <div class="card"><div class="card-body p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">Çalışma oturumları</h2>
         <% if mevcut_kullanici.admin? || @uyelik&.durum == "onaylandi" %>
           <%= link_to "+ Oturum planla", new_grup_oturum_path(@grup), class: "btn btn-sm btn-primary" %>
         <% end %>
       </div>
       <% if @oturumlar.any? %>
-        <table class="table table-sm mb-0">
-          <thead><tr><th>Zaman</th><th>Konu</th><th>Konum</th><th>Durum</th></tr></thead>
-          <tbody>
-            <% @oturumlar.each do |o| %>
-              <tr>
-                <td class="text-nowrap"><%= l(o.baslangic, format: "%d.%m.%Y %H:%M") %></td>
-                <td><%= link_to o.konu, oturum_path(o) %></td>
-                <td><%= o.konum %></td>
-                <td><span class="badge text-bg-<%= { "planlandi" => "primary", "tamamlandi" => "success", "iptal" => "secondary" }[o.durum] %>"><%= o.durum_adi %></span></td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
+        <% @oturumlar.each do |o| %>
+          <%= link_to oturum_path(o), class: "d-flex gap-3 align-items-center text-decoration-none text-body py-2 border-bottom" do %>
+            <div class="oturum-tarih"><div class="gun"><%= o.baslangic.day %></div><div class="ay"><%= l(o.baslangic, format: "%b") %></div></div>
+            <div class="flex-grow-1">
+              <div class="fw-bold"><%= o.konu %></div>
+              <div class="small text-secondary"><%= l(o.baslangic, format: "%A %H:%M") %>–<%= l(o.bitis, format: "%H:%M") %> · <%= o.konum %></div>
+            </div>
+            <span class="rozet rozet-<%= o.durum %>"><%= o.durum_adi %></span>
+          <% end %>
+        <% end %>
       <% else %>
         <p class="text-secondary mb-0">Henüz oturum planlanmamış.</p>
       <% end %>

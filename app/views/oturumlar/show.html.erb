@@ -5,7 +5,7 @@
     <h1 class="h3 mb-1"><%= @oturum.konu %></h1>
     <p class="text-secondary mb-0">
       <%= l(@oturum.baslangic, format: "%A %d %B %Y, %H:%M") %> – <%= l(@oturum.bitis, format: "%H:%M") %> · <%= @oturum.konum %> ·
-      <span class="badge text-bg-<%= { "planlandi" => "primary", "tamamlandi" => "success", "iptal" => "secondary" }[@oturum.durum] %>"><%= @oturum.durum_adi %></span>
+      <span class="rozet rozet-<%= @oturum.durum %>"><%= @oturum.durum_adi %></span>
     </p>
   </div>
   <div class="d-flex gap-2">
@@ -33,7 +33,7 @@
           <tbody>
             <% @katilimlar.each do |k| %>
               <tr>
-                <td><%= k.kullanici.tam_ad %></td>
+                <td><span class="d-inline-flex align-items-center gap-2"><%= avatar(k.kullanici) %><%= k.kullanici.tam_ad %></span></td>
                 <td><%= select_tag "yoklama[#{k.kullanici_id}]", options_for_select(OturumKatilim::DURUMLAR.map { |a, b| [b, a] }, k.durum), class: "form-select form-select-sm w-auto" %></td>
               </tr>
             <% end %>
