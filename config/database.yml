@@ -1,0 +1,17 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: kampus_etut_development
+
+test:
+  <<: *default
+  database: kampus_etut_test
+
+# Canlı ortamda bağlantı bilgisi DATABASE_URL ortam değişkeninden okunur (Neon PostgreSQL).
+production:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>

@@ -1,0 +1,50 @@
+tr:
+  activerecord:
+    models:
+      kullanici: Kullanıcı
+      calisma_grubu: Çalışma grubu
+      calisma_oturumu: Çalışma oturumu
+      duyuru: Duyuru
+      ders: Ders
+    attributes:
+      kullanici: { ad: Ad, soyad: Soyad, email: E-posta, sifre: Şifre, sifre_tekrar: Şifre tekrarı, bolum: Bölüm, rol: Rol }
+      calisma_grubu: { ad: Grup adı, aciklama: Açıklama, kapasite: Kapasite, ders: Ders, durum: Durum }
+      calisma_oturumu: { konu: Konu, konum: Konum, baslangic: Başlangıç, bitis: Bitiş, durum: Durum }
+      duyuru: { baslik: Başlık, icerik: İçerik, bolum: Bölüm }
+      ders: { kod: Ders kodu, ad: Ders adı, donem: Dönem, bolum: Bölüm }
+      bolum: { ad: Bölüm adı, fakulte: Fakülte }
+    errors:
+      messages:
+        record_invalid: "Doğrulama başarısız: %{errors}"
+        restrict_dependent_destroy:
+          has_one: "Bağlı bir %{record} kaydı olduğu için silinemez"
+          has_many: "Bağlı %{record} kayıtları olduğu için silinemez"
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: boş bırakılamaz
+      taken: zaten kullanılıyor
+      inclusion: geçerli bir değer değil
+      invalid: geçersiz
+      too_long: "çok uzun (en fazla %{count} karakter)"
+      too_short: "çok kısa (en az %{count} karakter)"
+      not_a_number: sayı olmalı
+      not_an_integer: tam sayı olmalı
+      greater_than_or_equal_to: "%{count} veya daha büyük olmalı"
+      less_than_or_equal_to: "%{count} veya daha küçük olmalı"
+      required: seçilmeli
+      confirmation: eşleşmiyor
+  date:
+    formats: { default: "%d.%m.%Y", short: "%d %b" }
+    day_names: [Pazar, Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi]
+    abbr_day_names: [Paz, Pzt, Sal, Çar, Per, Cum, Cmt]
+    month_names: [~, Ocak, Şubat, Mart, Nisan, Mayıs, Haziran, Temmuz, Ağustos, Eylül, Ekim, Kasım, Aralık]
+    abbr_month_names: [~, Oca, Şub, Mar, Nis, May, Haz, Tem, Ağu, Eyl, Eki, Kas, Ara]
+    order: [day, month, year]
+  time:
+    formats: { default: "%d.%m.%Y %H:%M", short: "%d %b %H:%M", saat: "%H:%M" }
+    am: ÖÖ
+    pm: ÖS
+  helpers:
+    select: { prompt: Seçiniz }
+    submit: { create: Kaydet, update: Güncelle, submit: Kaydet }
