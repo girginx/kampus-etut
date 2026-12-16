@@ -10,6 +10,7 @@ hangi derslerde daha çok grup olduğunu görebildiği bir web uygulaması.
 | Hazırlayan | Muhammet Girgin · 220304006 |
 | Teknolojiler | Ruby on Rails 8 · PostgreSQL (Neon) · Active Record (ORM) · Bootstrap 5 · bcrypt |
 | Canlı adres | https://kampus-etut.onrender.com |
+| Maskot | Baykuş maskot; Google Gemini ile üretilen görsellerden kesildi (`app/assets/images/maskot/`) |
 
 ## Ne yapıyor?
 

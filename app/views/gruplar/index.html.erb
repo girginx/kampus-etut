@@ -1,8 +1,11 @@
 <% content_for :title, "Çalışma grupları" %>
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
-  <div>
-    <div class="kart-baslik">Keşfet</div>
-    <h1 class="h2 mb-0">Çalışma grupları</h1>
+  <div class="d-flex align-items-end gap-3">
+    <%= image_tag "maskot/calisiyor.png", alt: "Ders çalışan baykuş maskot", class: "maskot-baslik" %>
+    <div>
+      <div class="kart-baslik">Keşfet</div>
+      <h1 class="h2 mb-0">Çalışma grupları</h1>
+    </div>
   </div>
   <%= link_to "+ Yeni grup kur", new_grup_path, class: "btn btn-primary" %>
 </div>
@@ -40,8 +43,9 @@
     <% end %>
   </div>
 <% else %>
-  <div class="card"><div class="card-body text-center py-5">
-    <p class="fs-5 mb-2">Bu filtreye uyan grup yok.</p>
+  <div class="card"><div class="card-body text-center py-4">
+    <%= image_tag "maskot/ariyor.png", alt: "Büyüteçle arayan baykuş maskot", class: "maskot-bos mb-2" %>
+    <p class="fs-5 mb-2">Bu filtreye uyan grup bulamadım.</p>
     <%= link_to "İlk grubu sen kur", new_grup_path(ders_id: params[:ders_id]), class: "btn btn-primary" %>
   </div></div>
 <% end %>

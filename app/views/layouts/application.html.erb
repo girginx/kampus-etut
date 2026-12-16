@@ -45,7 +45,11 @@
 
   <main class="container py-4">
     <% flash.each do |tur, mesaj| %>
-      <div class="alert alert-<%= tur.to_s == "notice" ? "success" : "danger" %>" role="alert"><%= mesaj %></div>
+      <% basari = tur.to_s == "notice" %>
+      <div class="alert alert-<%= basari ? "success" : "danger" %>" role="alert">
+        <%= image_tag(basari ? "maskot/kutlama.png" : "maskot/uzgun.png", alt: "") %>
+        <span><%= mesaj %></span>
+      </div>
     <% end %>
     <%= yield %>
   </main>

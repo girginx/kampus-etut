@@ -2,19 +2,20 @@
 <div class="hero mb-4">
   <span class="daire" style="width:240px;height:240px;right:-60px;top:-90px"></span>
   <span class="daire" style="width:140px;height:140px;right:180px;bottom:-70px"></span>
+  <%= image_tag "maskot/selam.png", alt: "El sallayan baykuş maskot", class: "hero-maskot" %>
   <div class="position-relative">
     <div class="small fw-bold text-uppercase opacity-75"><%= l(Date.current, format: "%A, %d %B") %></div>
     <h1 class="display-6 mt-1 mb-2">Merhaba <%= mevcut_kullanici.ad %>! 👋</h1>
-    <p class="mb-3 opacity-90">Önümüzdeki 7 günde <strong><%= @yaklasan.size %> çalışma oturumun</strong> var<% if @bekleyen_basvurular.any? %>, <strong><%= @bekleyen_basvurular.size %> başvuru</strong> onayını bekliyor<% end %>.</p>
+    <p class="mb-3 opacity-90">Önümüzdeki 7 günde <strong class="vurgu"><%= @yaklasan.size %> çalışma oturumun</strong> var<% if @bekleyen_basvurular.any? %>, <strong class="vurgu"><%= @bekleyen_basvurular.size %> başvuru</strong> onayını bekliyor<% end %>.</p>
     <div class="d-flex flex-wrap gap-2">
       <%= link_to "Grup keşfet", gruplar_path, class: "btn btn-light" %>
-      <%= link_to "+ Yeni grup kur", new_grup_path, class: "btn btn-outline-light" %>
+      <%= link_to "+ Yeni grup kur", new_grup_path, class: "btn btn-warning" %>
     </div>
   </div>
 </div>
 
 <% if @bekleyen_basvurular.any? %>
-  <div class="card mb-4" style="border-color:#f6d9a8"><div class="card-body">
+  <div class="card mb-4" style="border-color:#f2d08a"><div class="card-body">
     <div class="kart-baslik mb-2">Onay bekleyen başvurular</div>
     <% @bekleyen_basvurular.each do |b| %>
       <div class="d-flex align-items-center gap-2 py-1">
@@ -45,7 +46,10 @@
           <% end %>
         <% end %>
       <% else %>
-        <p class="text-secondary mb-0">Önümüzdeki 7 günde planlanmış oturumun yok. <%= link_to "Gruplara göz at", gruplar_path %>.</p>
+        <div class="bos-durum">
+          <%= image_tag "maskot/uyuyor.png", alt: "Uyuyan baykuş maskot", class: "maskot-bos" %>
+          <p class="text-secondary mt-2 mb-0">Önümüzdeki 7 günde planlanmış oturumun yok. <%= link_to "Gruplara göz at", gruplar_path %>.</p>
+        </div>
       <% end %>
     </div></div>
   </div>
@@ -67,7 +71,10 @@
           </div>
         <% end %>
       <% else %>
-        <p class="text-secondary mb-0">Henüz bir gruba katılmadın.</p>
+        <div class="bos-durum">
+          <%= image_tag "maskot/calisiyor.png", alt: "Ders çalışan baykuş maskot", class: "maskot-bos" %>
+          <p class="text-secondary mt-2 mb-0">Henüz bir gruba katılmadın. <%= link_to "Grup keşfet", gruplar_path %>.</p>
+        </div>
       <% end %>
     </div></div>
     <div class="card"><div class="card-body p-4">
@@ -77,7 +84,7 @@
       </div>
       <% if @duyurular.any? %>
         <% @duyurular.each do |d| %>
-          <div class="py-2 ps-3 mb-2" style="border-left:3px solid #f59e42"><div class="fw-bold"><%= d.baslik %></div><div class="small text-secondary"><%= d.icerik.truncate(90) %></div></div>
+          <div class="py-2 ps-3 mb-2" style="border-left:3px solid #f2b33d"><div class="fw-bold"><%= d.baslik %></div><div class="small text-secondary"><%= d.icerik.truncate(90) %></div></div>
         <% end %>
       <% else %>
         <p class="text-secondary mb-0">Bölümünde duyuru yok.</p>

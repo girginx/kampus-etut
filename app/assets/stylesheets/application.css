@@ -1,17 +1,19 @@
-/* Kampüs Etüt — sıcak, kart ağırlıklı tema (Bootstrap 5 üzerine) */
+/* Kampüs Etüt — maskottan (lacivert ceket + hardal kazak) alınan renk paleti */
 :root {
-  --ke-mercan: #e8505b;
-  --ke-mercan-koyu: #c93d48;
-  --ke-lacivert: #1e2340;
-  --ke-krem: #fff8f3;
-  --ke-gri: #6b6f80;
+  --ke-mercan: #1f3b73;
+  --ke-mercan-koyu: #162c57;
+  --ke-hardal: #f2b33d;
+  --ke-hardal-koyu: #d9961c;
+  --ke-lacivert: #14254a;
+  --ke-krem: #f2f5fb;
+  --ke-gri: #64708a;
   --bs-body-font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --bs-body-bg: var(--ke-krem);
-  --bs-body-color: #23263a;
-  --bs-link-color-rgb: 201, 61, 72;
-  --bs-link-hover-color-rgb: 160, 40, 52;
+  --bs-body-color: #1c2740;
+  --bs-link-color-rgb: 37, 77, 150;
+  --bs-link-hover-color-rgb: 22, 44, 87;
   --bs-border-radius: .9rem;
-  --bs-border-color: #f0e3da;
+  --bs-border-color: #dfe5f0;
 }
 body { background: var(--ke-krem); }
 h1, h2, h3, .h1, .h2, .h3, .h4, .h5 { font-weight: 800; letter-spacing: -.01em; color: var(--ke-lacivert); }
@@ -19,36 +21,38 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 { font-weight: 800; letter-spacing: -.01em; 
 /* Üst menü */
 .ke-nav { background: #fff; border-bottom: 1px solid var(--bs-border-color); }
 .ke-nav .navbar-brand { font-weight: 800; color: var(--ke-mercan); display: flex; align-items: center; gap: .5rem; }
-.ke-logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #e8505b, #f59e42); color: #fff;
+.ke-logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #1f3b73, #3b5ba9); color: var(--ke-hardal);
            display: inline-flex; align-items: center; justify-content: center; font-size: .95rem; font-weight: 800; }
-.ke-nav .nav-link { color: #3a3d52; font-weight: 600; border-radius: 999px; padding: .4rem .85rem !important; }
-.ke-nav .nav-link:hover, .ke-nav .nav-link.active { background: #fdecec; color: var(--ke-mercan-koyu); }
+.ke-nav .nav-link { color: #33405c; font-weight: 600; border-radius: 999px; padding: .4rem .85rem !important; }
+.ke-nav .nav-link:hover, .ke-nav .nav-link.active { background: #fff3d9; color: var(--ke-lacivert); }
 
 /* Düğmeler */
 .btn { border-radius: 999px; font-weight: 700; padding-left: 1.1rem; padding-right: 1.1rem; }
 .btn-sm { padding-left: .8rem; padding-right: .8rem; }
 .btn-primary { --bs-btn-bg: var(--ke-mercan); --bs-btn-border-color: var(--ke-mercan); --bs-btn-hover-bg: var(--ke-mercan-koyu);
-  --bs-btn-hover-border-color: var(--ke-mercan-koyu); --bs-btn-active-bg: var(--ke-mercan-koyu); --bs-btn-disabled-bg: #f0a3a8;
-  --bs-btn-disabled-border-color: #f0a3a8; }
+  --bs-btn-hover-border-color: var(--ke-mercan-koyu); --bs-btn-active-bg: var(--ke-mercan-koyu); --bs-btn-disabled-bg: #9aa9c7;
+  --bs-btn-disabled-border-color: #9aa9c7; }
+.btn-warning { --bs-btn-bg: var(--ke-hardal); --bs-btn-border-color: var(--ke-hardal); --bs-btn-color: #14254a;
+  --bs-btn-hover-bg: var(--ke-hardal-koyu); --bs-btn-hover-border-color: var(--ke-hardal-koyu); --bs-btn-hover-color: #14254a; }
 .btn-outline-primary { --bs-btn-color: var(--ke-mercan-koyu); --bs-btn-border-color: var(--ke-mercan); --bs-btn-hover-bg: var(--ke-mercan);
   --bs-btn-hover-border-color: var(--ke-mercan); --bs-btn-active-bg: var(--ke-mercan-koyu); }
-.btn-outline-secondary { --bs-btn-color: #3a3d52; --bs-btn-border-color: #ddd0c6; --bs-btn-hover-bg: #f6ece5;
-  --bs-btn-hover-color: #23263a; --bs-btn-hover-border-color: #ddd0c6; }
+.btn-outline-secondary { --bs-btn-color: #33405c; --bs-btn-border-color: #cfd8e8; --bs-btn-hover-bg: #eef2f9;
+  --bs-btn-hover-color: #1c2740; --bs-btn-hover-border-color: #cfd8e8; }
 .btn-success { --bs-btn-bg: #1f9d74; --bs-btn-border-color: #1f9d74; }
 
 /* Kartlar */
-.card { background: #fff; border: 1px solid var(--bs-border-color); border-radius: 1.1rem; box-shadow: 0 2px 10px rgba(30, 35, 64, .05); }
+.card { background: #fff; border: 1px solid var(--bs-border-color); border-radius: 1.1rem; box-shadow: 0 2px 10px rgba(20, 37, 74, .06); }
 .kart-baslik { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ke-gri); font-weight: 700; }
 .kart-hover { transition: transform .15s ease, box-shadow .15s ease; overflow: hidden; }
 .kart-hover:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(30, 35, 64, .12); }
 
 /* Ders renk temaları */
-.tema-mercan  { --t1: #e8505b; --t2: #f59e42; }
-.tema-mor     { --t1: #7b5cf0; --t2: #c06bf2; }
-.tema-deniz   { --t1: #1f8ad1; --t2: #2fc3c9; }
-.tema-turuncu { --t1: #f08a24; --t2: #f6c343; }
-.tema-yesil   { --t1: #1f9d74; --t2: #7cc96b; }
-.tema-pembe   { --t1: #d9468f; --t2: #f37d7d; }
+.tema-mercan  { --t1: #1f3b73; --t2: #3b6fc4; }
+.tema-mor     { --t1: #5a4bb5; --t2: #8f7de6; }
+.tema-deniz   { --t1: #16809c; --t2: #3cbfc6; }
+.tema-turuncu { --t1: #d9891c; --t2: #f2c14e; }
+.tema-yesil   { --t1: #2c8a62; --t2: #72c486; }
+.tema-pembe   { --t1: #9a6438; --t2: #c99566; }
 .grup-bant { height: 92px; background: linear-gradient(135deg, var(--t1), var(--t2)); position: relative; color: #fff; padding: .9rem 1.1rem; }
 .grup-bant .kod { font-size: 1.5rem; font-weight: 800; letter-spacing: .02em; opacity: .95; }
 .grup-bant .desen { position: absolute; right: -18px; bottom: -28px; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,.16); }
@@ -63,36 +67,39 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 { font-weight: 800; letter-spacing: -.01em; 
 
 /* Karşılama bandı */
 .hero { border-radius: 1.4rem; padding: 2rem 2.2rem; color: #fff; position: relative; overflow: hidden;
-        background: linear-gradient(120deg, #e8505b 0%, #f0765a 45%, #f59e42 100%); }
+        background: linear-gradient(120deg, #14254a 0%, #1f3b73 55%, #2f5aa3 100%); }
 .hero h1 { color: #fff; }
-.hero .daire { position: absolute; border-radius: 50%; background: rgba(255,255,255,.14); }
-.hero .btn-light { color: var(--ke-mercan-koyu); }
+.hero .vurgu { color: var(--ke-hardal); }
+.hero-maskot { position: absolute; right: 2rem; bottom: -6px; height: 190px; }
+@media (max-width: 991px) { .hero-maskot { display: none; } }
+.hero .daire { position: absolute; border-radius: 50%; background: rgba(242,179,61,.16); }
+.hero .btn-light { color: var(--ke-lacivert); }
 
 /* Rozetler */
 .rozet { display: inline-block; padding: .25rem .65rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
 .rozet-yer { background: #e3f6ef; color: #17805e; }
-.rozet-dolu { background: #fde4e6; color: #b3303b; }
-.rozet-bekle { background: #fff2d9; color: #a06400; }
+.rozet-dolu { background: #fde4e3; color: #b3302b; }
+.rozet-bekle { background: #fff1d1; color: #8f5c00; }
 .rozet-yonetici { background: #efe9ff; color: #5b3fd1; }
 .rozet-planlandi { background: #e4f1fb; color: #1b6fa8; }
 .rozet-tamamlandi { background: #e3f6ef; color: #17805e; }
 .rozet-iptal { background: #eeeef2; color: #6b6f80; }
 
 /* Oturum satırı */
-.oturum-tarih { width: 58px; flex: none; text-align: center; border-radius: .8rem; background: #fdecec; color: var(--ke-mercan-koyu); padding: .35rem 0; }
+.oturum-tarih { width: 58px; flex: none; text-align: center; border-radius: .8rem; background: #fff3d9; color: var(--ke-lacivert); padding: .35rem 0; }
 .oturum-tarih .gun { font-size: 1.35rem; font-weight: 800; line-height: 1; }
 .oturum-tarih .ay { font-size: .7rem; font-weight: 700; text-transform: uppercase; }
 
 /* Takvim */
 .takvim-gun { min-height: 10rem; }
 .takvim-gun .card-header { background: transparent; border-bottom: 1px solid var(--bs-border-color); }
-.takvim-bugun { border: 2px solid var(--ke-mercan); }
+.takvim-bugun { border: 2px solid var(--ke-hardal); }
 .takvim-oturum { border-left: 4px solid var(--t1); background: #fff; border-radius: .6rem; box-shadow: 0 1px 4px rgba(30,35,64,.08); }
 @media (min-width: 768px) { .row-cols-md-7 > * { flex: 0 0 auto; width: 14.285714%; } }
 
 /* Giriş sayfası */
 .giris-yan { border-radius: 1.4rem; color: #fff; padding: 2.5rem; position: relative; overflow: hidden; min-height: 100%;
-             background: linear-gradient(150deg, #1e2340 0%, #3b2f6e 55%, #e8505b 130%); }
+             background: linear-gradient(150deg, #14254a 0%, #1f3b73 60%, #2f5aa3 120%); }
 .giris-yan h1 { color: #fff; font-size: 2.2rem; }
 .giris-yan .daire { position: absolute; border-radius: 50%; }
 
@@ -100,13 +107,21 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 { font-weight: 800; letter-spacing: -.01em; 
 .table { --bs-table-bg: transparent; }
 .table td, .table th { vertical-align: middle; }
 .table thead th { color: var(--ke-gri); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
-.progress { height: .6rem; border-radius: 999px; background: #f6e6dc; }
-.progress-bar { background: linear-gradient(90deg, #e8505b, #f59e42); }
-.cubuk { height: .7rem; border-radius: 999px; background: linear-gradient(90deg, #e8505b, #f59e42); }
+.progress { height: .6rem; border-radius: 999px; background: #e7ecf5; }
+.progress-bar { background: linear-gradient(90deg, #f2b33d, #e9932b); }
+.cubuk { height: .7rem; border-radius: 999px; background: linear-gradient(90deg, #1f3b73, #3b6fc4); }
 .istatistik-sayi { font-size: 2.4rem; font-weight: 800; color: var(--ke-lacivert); line-height: 1.1; }
-.form-control, .form-select { border-radius: .75rem; border-color: #e7d9cf; }
-.form-control:focus, .form-select:focus { border-color: #f0a3a8; box-shadow: 0 0 0 .2rem rgba(232, 80, 91, .15); }
-.alert { border-radius: 1rem; border: 0; }
+.form-control, .form-select { border-radius: .75rem; border-color: #d5ddeb; }
+.form-control:focus, .form-select:focus { border-color: #f2b33d; box-shadow: 0 0 0 .2rem rgba(242, 179, 61, .25); }
+.alert { border-radius: 1rem; border: 0; display: flex; align-items: center; gap: .75rem; }
+.alert img { height: 54px; flex: none; }
 .alert-success { background: #e3f6ef; color: #17654b; }
-.alert-danger { background: #fde4e6; color: #9b2731; }
+.alert-danger { background: #fde4e3; color: #9b2b27; }
 footer.ke-alt { color: var(--ke-gri); font-size: .85rem; }
+
+/* Maskot */
+.maskot-baslik { height: 92px; }
+.maskot-bos { height: 150px; }
+.bos-durum { text-align: center; padding: 1.5rem .5rem; }
+.ke-nav .navbar-brand { color: var(--ke-lacivert); }
+.ke-logo img { height: 30px; }

@@ -1,7 +1,10 @@
 <% content_for :title, "Kayıt ol" %>
 <div class="row justify-content-center">
   <div class="col-md-6">
-    <h1 class="h3 mb-3">Kayıt ol</h1>
+    <div class="d-flex align-items-end gap-3 mb-3">
+      <%= image_tag "maskot/selam.png", alt: "El sallayan baykuş maskot", class: "maskot-baslik" %>
+      <h1 class="h3 mb-0">Aramıza katıl</h1>
+    </div>
     <div class="card shadow-sm"><div class="card-body p-4">
       <%= render "shared/hatalar", kayit: @kullanici %>
       <%= form_with model: @kullanici, url: kayit_path do |f| %>

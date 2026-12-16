@@ -1,5 +1,8 @@
 <% content_for :title, "İstatistik" %>
-<h1 class="h3 mb-4">İstatistik</h1>
+<div class="d-flex align-items-end gap-3 mb-4">
+  <%= image_tag "maskot/grafik.png", alt: "Grafik gösteren baykuş maskot", class: "maskot-baslik" %>
+  <h1 class="h3 mb-0">İstatistik</h1>
+</div>
 <div class="row g-3 mb-4">
   <div class="col-sm-4"><div class="card"><div class="card-body"><div class="kart-baslik">Aktif grup</div><div class="istatistik-sayi"><%= @ozet[:grup] %></div></div></div></div>
   <div class="col-sm-4"><div class="card"><div class="card-body"><div class="kart-baslik">Gruplardaki öğrenci</div><div class="istatistik-sayi"><%= @ozet[:uye] %></div></div></div></div>
