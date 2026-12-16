@@ -9,7 +9,7 @@ hangi derslerde daha çok grup olduğunu görebildiği bir web uygulaması.
 |---|---|
 | Hazırlayan | Muhammet Girgin · 220304006 |
 | Teknolojiler | Ruby on Rails 8 · PostgreSQL (Neon) · Active Record (ORM) · Bootstrap 5 · bcrypt |
-| Canlı adres | _Render'a alındıktan sonra buraya eklenecek_ |
+| Canlı adres | https://kampus-etut.onrender.com |
 
 ## Ne yapıyor?
 
@@ -81,11 +81,11 @@ Okuma uçları herkese açıktır. Yazma uçları HTTP Basic kimlik doğrulamas�
 | GET | `/api/sessions/:id` | Oturum detayı ve katılım sayıları | 200, 404 |
 
 ```bash
-curl https://SITE_ADRESI/api/groups?ders=BIL301
+curl https://kampus-etut.onrender.com/api/groups?ders=BIL301
 
 curl -u elif.sahin@ogr.kampus.edu.tr:Demo1234! -H "Content-Type: application/json" \
      -d '{"group":{"ders_id":1,"ad":"API ile kurulan grup","kapasite":5}}' \
-     https://SITE_ADRESI/api/groups
+     https://kampus-etut.onrender.com/api/groups
 ```
 
 ## Kendi bilgisayarında çalıştırma
@@ -93,7 +93,7 @@ curl -u elif.sahin@ogr.kampus.edu.tr:Demo1234! -H "Content-Type: application/jso
 Gerekenler: Ruby 3.3, PostgreSQL 14+.
 
 ```bash
-git clone https://github.com/KULLANICI/kampus-etut.git
+git clone https://github.com/girginx/kampus-etut.git
 cd kampus-etut
 bundle install
 bin/rails db:create db:migrate db:seed   # şemayı ve örnek veriyi kurar
