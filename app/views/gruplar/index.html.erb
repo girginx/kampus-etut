@@ -1,0 +1,32 @@
+<% content_for :title, "Çalışma grupları" %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Çalışma grupları</h1>
+  <%= link_to "+ Yeni grup kur", new_grup_path, class: "btn btn-primary" %>
+</div>
+
+<%= form_with url: gruplar_path, method: :get, class: "row g-2 mb-4" do |f| %>
+  <div class="col-md-5"><%= f.select :ders_id, options_from_collection_for_select(@dersler, :id, :etiket, params[:ders_id]), { include_blank: "Tüm dersler" }, class: "form-select" %></div>
+  <div class="col-md-5"><%= f.search_field :q, value: params[:q], placeholder: "Grup adında ara", class: "form-control" %></div>
+  <div class="col-md-2"><%= f.submit "Filtrele", class: "btn btn-outline-secondary w-100", name: nil %></div>
+<% end %>
+
+<% if @gruplar.any? %>
+  <div class="row g-3">
+    <% @gruplar.each do |g| %>
+      <% dolu = @doluluk[g.id].to_i %>
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100"><div class="card-body d-flex flex-column">
+          <div class="kart-baslik"><%= g.ders.kod %> · <%= g.ders.ad %></div>
+          <h2 class="h5 mt-1"><%= link_to g.ad, grup_path(g), class: "stretched-link text-decoration-none" %></h2>
+          <p class="small text-secondary flex-grow-1"><%= g.aciklama.presence || "Açıklama yok." %></p>
+          <div class="d-flex justify-content-between small">
+            <span><%= dolu %> / <%= g.kapasite %> üye</span>
+            <span class="badge text-bg-<%= dolu >= g.kapasite ? "danger" : "success" %>"><%= dolu >= g.kapasite ? "Dolu" : "Yer var" %></span>
+          </div>
+        </div></div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p class="text-secondary">Bu filtreye uyan grup yok. <%= link_to "İlk grubu sen kur", new_grup_path(ders_id: params[:ders_id]) %>.</p>
+<% end %>
