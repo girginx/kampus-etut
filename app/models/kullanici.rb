@@ -1,4 +1,3 @@
-# Şifre düz metin olarak asla saklanmaz: bcrypt ile hashlenip sifre_hash sütununa yazılır.
 class Kullanici < ApplicationRecord
   self.table_name = "kullanici"
   ROLLER = %w[ogrenci bolum_yetkilisi admin].freeze

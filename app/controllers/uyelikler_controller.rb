@@ -1,4 +1,3 @@
-# Grup yöneticisinin başvuruları onaylaması / reddetmesi ve üyeyi çıkarması.
 class UyeliklerController < ApplicationController
   before_action :hazirla
 
@@ -6,8 +5,6 @@ class UyeliklerController < ApplicationController
     karar = params[:karar]
     return yetkisiz!("Geçersiz işlem.") unless karar.in?(%w[onaylandi reddedildi ayrildi])
 
-    # Transaction + satır kilidi: aynı anda iki onay verilse bile kapasite aşılmaz.
-    # Veritabanındaki trg_kapasite_kontrol trigger'ı da aynı kuralı ikinci kez denetler.
     @grup.with_lock do
       @uyelik.update!(durum: karar, karar_tarihi: Time.current)
     end

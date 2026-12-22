@@ -1,4 +1,3 @@
-# kullanici N:N calisma_oturumu bağlantı tablosu. Bileşik birincil anahtar: (oturum_id, kullanici_id)
 class OturumKatilim < ApplicationRecord
   self.table_name = "oturum_katilim"
   self.primary_key = [:oturum_id, :kullanici_id]

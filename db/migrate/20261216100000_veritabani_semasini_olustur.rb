@@ -1,6 +1,3 @@
-# Aşama 2'de PostgreSQL'de tasarlanan şemayı (db/sql/01_schema.sql) uygulamaya taşır.
-# Tablolar, PK/FK, CHECK, UNIQUE, EXCLUDE kısıtı, trigger'lar ve index'ler bu dosyadadır.
-# Şema veritabanında zaten varsa (örn. Neon'da elle kurulmuşsa) tekrar oluşturulmaz.
 class VeritabaniSemasiniOlustur < ActiveRecord::Migration[8.0]
   TABLOLAR = %w[duyuru oturum_katilim calisma_oturumu grup_uyesi calisma_grubu ders kullanici bolum].freeze
 

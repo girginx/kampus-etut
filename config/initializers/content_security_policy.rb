@@ -1,5 +1,3 @@
-# İçerik Güvenlik Politikası (XSS'e karşı ek katman): yalnızca kendi sunucumuzdan ve
-# Bootstrap'ın yüklendiği CDN'den script/stil çalıştırılabilir; satır içi script çalışmaz.
 Rails.application.configure do
   config.content_security_policy do |policy|
     policy.default_src :self

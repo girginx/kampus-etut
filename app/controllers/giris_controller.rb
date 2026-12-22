@@ -9,7 +9,7 @@ class GirisController < ApplicationController
     kullanici = Kullanici.giris_yap(params[:email], params[:sifre])
     if kullanici
       donus = session[:donus_adresi]
-      reset_session # session fixation saldırısına karşı girişte yeni oturum kimliği
+      reset_session
       session[:kullanici_id] = kullanici.id
       redirect_to(donus || root_path, notice: "Hoş geldiniz, #{kullanici.ad}!")
     else

@@ -1,5 +1,4 @@
 class ApplicationController < ActionController::Base
-  # CSRF koruması: her form gizli bir authenticity_token taşır; token'ı olmayan POST/PATCH/DELETE reddedilir.
   protect_from_forgery with: :exception
 
   before_action :giris_gerekli
@@ -11,7 +10,6 @@ class ApplicationController < ActionController::Base
 
   private
 
-  # Oturum (session) yönetimi: kullanıcı kimliği Rails'in şifrelenmiş ve imzalı session çerezinde tutulur.
   def mevcut_kullanici
     return @mevcut_kullanici if defined?(@mevcut_kullanici)
 
@@ -35,7 +33,6 @@ class ApplicationController < ActionController::Base
     redirect_back fallback_location: root_path, alert: mesaj
   end
 
-  # Veritabanı kısıtları ve trigger'lar ihlal edildiğinde PostgreSQL'in mesajını kullanıcıya gösterir.
   def veritabani_mesaji(hata)
     pg = hata.cause
     if pg.respond_to?(:result) && pg.result

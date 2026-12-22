@@ -1,7 +1,5 @@
 class IstatistikController < ApplicationController
   def index
-    # JOIN + GROUP BY + aggregate: derslere göre aktif grup ve onaylı üye sayıları.
-    # Sorgu metninde kullanıcı girdisi yoktur.
     @dersler = Ders.joins(:bolum)
                    .joins("LEFT JOIN calisma_grubu g ON g.ders_id = ders.id AND g.durum = 'aktif'")
                    .joins("LEFT JOIN grup_uyesi gu ON gu.grup_id = g.id AND gu.durum = 'onaylandi'")
@@ -10,7 +8,6 @@ class IstatistikController < ApplicationController
                             COUNT(DISTINCT g.id) AS grup_sayisi, COUNT(gu.kullanici_id) AS uye_sayisi")
                    .order("grup_sayisi DESC, uye_sayisi DESC, ders.kod")
 
-    # Tamamlanan oturumlarda katılım oranı (yoklama istatistiği).
     @katilim = CalismaGrubu.joins(oturumlar: :katilimlar)
                            .where(calisma_oturumu: { durum: "tamamlandi" })
                            .group("calisma_grubu.id, calisma_grubu.ad")

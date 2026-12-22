@@ -57,7 +57,6 @@ class DerslerController < ApplicationController
     yetkisiz!("Dersleri yalnızca admin ve bölüm yetkilileri yönetebilir.")
   end
 
-  # Bölüm yetkilisi yalnızca kendi bölümünün derslerini yönetir.
   def ders_yonetebilir?(bolum_id)
     mevcut_kullanici.admin? || mevcut_kullanici.bolum_id == bolum_id.to_i
   end

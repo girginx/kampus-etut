@@ -6,7 +6,6 @@ class KayitController < ApplicationController
   end
 
   def create
-    # rol parametresi kabul edilmez: kayıt olan herkes "ogrenci" olur (yetki yükseltmeye karşı).
     @kullanici = Kullanici.new(kayit_parametreleri.merge(rol: "ogrenci"))
     if @kullanici.save
       reset_session

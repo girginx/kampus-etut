@@ -1,5 +1,3 @@
-# Render Blueprint: Render bu dosyayı okuyarak siteyi otomatik kurar.
-# Veritabanı Render'da değil Neon'da (PostgreSQL); bağlantı adresi DATABASE_URL olarak girilir.
 services:
   - type: web
     name: kampus-etut

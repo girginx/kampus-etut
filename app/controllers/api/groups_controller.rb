@@ -1,9 +1,4 @@
 module Api
-  # GET    /api/groups           -> 200 grup listesi (?ders=BIL301 ile filtre)
-  # GET    /api/groups/:id       -> 200 grup detayı | 404
-  # POST   /api/groups           -> 201 oluşturuldu | 401 | 422
-  # PATCH  /api/groups/:id       -> 200 güncellendi | 401 | 403 | 422
-  # DELETE /api/groups/:id       -> 204 silindi | 401 | 403
   class GroupsController < BaseController
     before_action :kimlik_gerekli, only: [:create, :update, :destroy]
     before_action :grubu_bul, only: [:show, :update, :destroy]

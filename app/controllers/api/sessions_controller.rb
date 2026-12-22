@@ -1,7 +1,4 @@
 module Api
-  # GET /api/sessions             -> 200 yaklaşan oturumlar (?group_id=1 ile filtre)
-  # GET /api/sessions/:id         -> 200 oturum detayı ve katılımcı sayısı | 404
-  # (Rails'in giriş "session"ı ile karıştırılmasın: burada session = çalışma oturumu.)
   class SessionsController < BaseController
     def self.oturum_json(o)
       { id: o.id, grup_id: o.grup_id, konu: o.konu, konum: o.konum,

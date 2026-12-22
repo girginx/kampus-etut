@@ -1,4 +1,3 @@
-/* Kampüs Etüt — maskottan (lacivert ceket + hardal kazak) alınan renk paleti */
 :root {
   --ke-mercan: #1f3b73;
   --ke-mercan-koyu: #162c57;
@@ -18,7 +17,6 @@
 body { background: var(--ke-krem); }
 h1, h2, h3, .h1, .h2, .h3, .h4, .h5 { font-weight: 800; letter-spacing: -.01em; color: var(--ke-lacivert); }
 
-/* Üst menü */
 .ke-nav { background: #fff; border-bottom: 1px solid var(--bs-border-color); }
 .ke-nav .navbar-brand { font-weight: 800; color: var(--ke-mercan); display: flex; align-items: center; gap: .5rem; }
 .ke-logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #1f3b73, #3b5ba9); color: var(--ke-hardal);
@@ -26,7 +24,6 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 { font-weight: 800; letter-spacing: -.01em; 
 .ke-nav .nav-link { color: #33405c; font-weight: 600; border-radius: 999px; padding: .4rem .85rem !important; }
 .ke-nav .nav-link:hover, .ke-nav .nav-link.active { background: #fff3d9; color: var(--ke-lacivert); }
 
-/* Düğmeler */
 .btn { border-radius: 999px; font-weight: 700; padding-left: 1.1rem; padding-right: 1.1rem; }
 .btn-sm { padding-left: .8rem; padding-right: .8rem; }
 .btn-primary { --bs-btn-bg: var(--ke-mercan); --bs-btn-border-color: var(--ke-mercan); --bs-btn-hover-bg: var(--ke-mercan-koyu);
@@ -40,13 +37,11 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 { font-weight: 800; letter-spacing: -.01em; 
   --bs-btn-hover-color: #1c2740; --bs-btn-hover-border-color: #cfd8e8; }
 .btn-success { --bs-btn-bg: #1f9d74; --bs-btn-border-color: #1f9d74; }
 
-/* Kartlar */
 .card { background: #fff; border: 1px solid var(--bs-border-color); border-radius: 1.1rem; box-shadow: 0 2px 10px rgba(20, 37, 74, .06); }
 .kart-baslik { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ke-gri); font-weight: 700; }
 .kart-hover { transition: transform .15s ease, box-shadow .15s ease; overflow: hidden; }
 .kart-hover:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(30, 35, 64, .12); }
 
-/* Ders renk temaları */
 .tema-mercan  { --t1: #1f3b73; --t2: #3b6fc4; }
 .tema-mor     { --t1: #5a4bb5; --t2: #8f7de6; }
 .tema-deniz   { --t1: #16809c; --t2: #3cbfc6; }
@@ -58,14 +53,12 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 { font-weight: 800; letter-spacing: -.01em; 
 .grup-bant .desen { position: absolute; right: -18px; bottom: -28px; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,.16); }
 .grup-bant .desen2 { position: absolute; right: 54px; top: -30px; width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,.12); }
 
-/* Avatar */
 .avatar { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
           font-size: .78rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--t1), var(--t2));
           border: 2px solid #fff; flex: none; }
 .avatar.buyuk { width: 44px; height: 44px; font-size: .95rem; }
 .avatar-yigini .avatar + .avatar { margin-left: -10px; }
 
-/* Karşılama bandı */
 .hero { border-radius: 1.4rem; padding: 2rem 2.2rem; color: #fff; position: relative; overflow: hidden;
         background: linear-gradient(120deg, #14254a 0%, #1f3b73 55%, #2f5aa3 100%); }
 .hero h1 { color: #fff; }
@@ -75,7 +68,6 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 { font-weight: 800; letter-spacing: -.01em; 
 .hero .daire { position: absolute; border-radius: 50%; background: rgba(242,179,61,.16); }
 .hero .btn-light { color: var(--ke-lacivert); }
 
-/* Rozetler */
 .rozet { display: inline-block; padding: .25rem .65rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
 .rozet-yer { background: #e3f6ef; color: #17805e; }
 .rozet-dolu { background: #fde4e3; color: #b3302b; }
@@ -85,25 +77,21 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 { font-weight: 800; letter-spacing: -.01em; 
 .rozet-tamamlandi { background: #e3f6ef; color: #17805e; }
 .rozet-iptal { background: #eeeef2; color: #6b6f80; }
 
-/* Oturum satırı */
 .oturum-tarih { width: 58px; flex: none; text-align: center; border-radius: .8rem; background: #fff3d9; color: var(--ke-lacivert); padding: .35rem 0; }
 .oturum-tarih .gun { font-size: 1.35rem; font-weight: 800; line-height: 1; }
 .oturum-tarih .ay { font-size: .7rem; font-weight: 700; text-transform: uppercase; }
 
-/* Takvim */
 .takvim-gun { min-height: 10rem; }
 .takvim-gun .card-header { background: transparent; border-bottom: 1px solid var(--bs-border-color); }
 .takvim-bugun { border: 2px solid var(--ke-hardal); }
 .takvim-oturum { border-left: 4px solid var(--t1); background: #fff; border-radius: .6rem; box-shadow: 0 1px 4px rgba(30,35,64,.08); }
 @media (min-width: 768px) { .row-cols-md-7 > * { flex: 0 0 auto; width: 14.285714%; } }
 
-/* Giriş sayfası */
 .giris-yan { border-radius: 1.4rem; color: #fff; padding: 2.5rem; position: relative; overflow: hidden; min-height: 100%;
              background: linear-gradient(150deg, #14254a 0%, #1f3b73 60%, #2f5aa3 120%); }
 .giris-yan h1 { color: #fff; font-size: 2.2rem; }
 .giris-yan .daire { position: absolute; border-radius: 50%; }
 
-/* Tablolar ve ilerleme */
 .table { --bs-table-bg: transparent; }
 .table td, .table th { vertical-align: middle; }
 .table thead th { color: var(--ke-gri); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
@@ -119,12 +107,10 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 { font-weight: 800; letter-spacing: -.01em; 
 .alert-danger { background: #fde4e3; color: #9b2b27; }
 footer.ke-alt { color: var(--ke-gri); font-size: .85rem; }
 
-/* Maskot */
 .maskot-baslik { height: 92px; }
 .maskot-bos { height: 150px; }
 .bos-durum { text-align: center; padding: 1.5rem .5rem; }
 .ke-nav .navbar-brand { color: var(--ke-lacivert); }
 .ke-logo img { height: 30px; }
 
-/* Süs daireleri tıklamayı engellemesin (grup sayfasındaki Sil/Düzenle düğmelerinin üstüne taşıyor) */
 .desen, .desen2, .daire { pointer-events: none; }

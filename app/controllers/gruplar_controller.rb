@@ -7,7 +7,6 @@ class GruplarController < ApplicationController
     @gruplar = CalismaGrubu.aktif.includes(:ders).order(:ders_id, :ad)
     @gruplar = @gruplar.where(ders_id: params[:ders_id]) if params[:ders_id].present?
     if params[:q].present?
-      # Kullanıcı girdisi parametre olarak bağlanır (SQL injection'a karşı); LIKE özel karakterleri kaçışlanır.
       @gruplar = @gruplar.where("calisma_grubu.ad ILIKE ?", "%#{CalismaGrubu.sanitize_sql_like(params[:q])}%")
     end
     @doluluk = GrupUyesi.where(grup_id: @gruplar.map(&:id), durum: "onaylandi").group(:grup_id).count
@@ -52,7 +51,6 @@ class GruplarController < ApplicationController
     redirect_to gruplar_path, notice: "Grup silindi."
   end
 
-  # Öğrencinin gruba katılma talebi: durum "beklemede" olarak açılır, yönetici onaylar.
   def basvur
     uyelik = GrupUyesi.find_by(grup_id: @grup.id, kullanici_id: mevcut_kullanici.id)
     if uyelik.nil?

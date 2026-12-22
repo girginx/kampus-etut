@@ -18,7 +18,6 @@ class CalismaGrubu < ApplicationRecord
   def dolu_mu? = onayli_uye_sayisi >= kapasite
   def yonetici = uyelikler.find_by(rol: "yonetici")&.kullanici
 
-  # Grubu kuran kişi aynı transaction içinde yönetici ve onaylı üye olarak eklenir.
   def self.olustur_ve_yonetici_ata!(nitelikler, kullanici)
     transaction do
       grup = create!(nitelikler.merge(olusturan: kullanici))

@@ -19,7 +19,6 @@ class OturumlarController < ApplicationController
   def create
     @oturum = @grup.oturumlar.new(oturum_parametreleri.merge(olusturan: mevcut_kullanici))
     if @oturum.save
-      # Oturumu planlayan kişi otomatik olarak katılımcı listesine eklenir.
       @oturum.katilimlar.create!(kullanici: mevcut_kullanici)
       redirect_to oturum_path(@oturum), notice: "Oturum planlandı."
     else
@@ -48,7 +47,6 @@ class OturumlarController < ApplicationController
     redirect_to grup_path(@grup), notice: "Oturum silindi."
   end
 
-  # Katılım: yalnızca grubun onaylı üyeleri (trg_katilim_uyelik_kontrol trigger'ı da denetler).
   def katil
     @oturum.katilimlar.create!(kullanici: mevcut_kullanici)
     redirect_to oturum_path(@oturum), notice: "Oturuma katılacağınızı bildirdiniz."
@@ -63,7 +61,6 @@ class OturumlarController < ApplicationController
     redirect_to oturum_path(@oturum), notice: "Katılımınız kaldırıldı."
   end
 
-  # Yoklama: grup yöneticisi her katılımcı için katildi / gelmedi işaretler (tek transaction).
   def yoklama
     durumlar = params.fetch(:yoklama, {}).permit!.to_h
     OturumKatilim.transaction do

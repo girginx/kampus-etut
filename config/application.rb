@@ -17,7 +17,6 @@ module KampusEtut
     config.i18n.default_locale = :tr
     config.i18n.available_locales = [:tr, :en]
 
-    # Trigger, EXCLUDE kısıtı gibi PostgreSQL'e özgü yapılar schema.rb'ye yazılamadığı için SQL formatı.
     config.active_record.schema_format = :sql
 
     config.generators.system_tests = nil

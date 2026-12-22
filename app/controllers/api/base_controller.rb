@@ -1,5 +1,3 @@
-# REST API: JSON döner. Okuma uçları herkese açıktır; yazma uçları HTTP Basic (e-posta + şifre) ister.
-# API çerez kullanmadığı için CSRF token'ına ihtiyaç duymaz (ActionController::API).
 module Api
   class BaseController < ActionController::API
     include ActionController::HttpAuthentication::Basic::ControllerMethods

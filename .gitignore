@@ -8,5 +8,4 @@
 /config/master.key
 /.env*
 .DS_Store
-# Yerelde migrate sonrası pg_dump ile üretilir; canlı ortamda yüklenmemesi için depoya konmaz.
 /db/structure.sql

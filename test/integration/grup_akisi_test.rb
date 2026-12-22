@@ -15,23 +15,23 @@ class GrupAkisiTest < ActionDispatch::IntegrationTest
     assert_equal "beklemede", GrupUyesi.find([3, 9]).durum
 
     delete cikis_path
-    giris_yap "can.ozturk@ogr.kampus.edu.tr" # grup 3'ün yöneticisi
+    giris_yap "can.ozturk@ogr.kampus.edu.tr"
     patch grup_uyelik_path(3, 9), params: { karar: "onaylandi" }
     assert_equal "onaylandi", GrupUyesi.find([3, 9]).durum
   end
 
   test "kapasite dolunca onay veritabanı tarafından reddedilir" do
-    grup = CalismaGrubu.find(7) # kapasite 3, 2 onaylı üye
+    grup = CalismaGrubu.find(7)
     grup.uyelikler.create!(kullanici_id: 6, durum: "onaylandi")
     grup.uyelikler.create!(kullanici_id: 7, durum: "beklemede")
-    giris_yap "mehmet.yilmaz@ogr.kampus.edu.tr" # grup 7'nin yöneticisi
+    giris_yap "mehmet.yilmaz@ogr.kampus.edu.tr"
     patch grup_uyelik_path(7, 7), params: { karar: "onaylandi" }
     assert_equal "Grup kapasitesi dolu (3 / 3)", flash[:alert]
     assert_equal "beklemede", GrupUyesi.find([7, 7]).durum
   end
 
   test "yönetici olmayan üye başvuru onaylayamaz" do
-    giris_yap "zeynep.kaya@ogr.kampus.edu.tr" # grup 1'in sıradan üyesi
+    giris_yap "zeynep.kaya@ogr.kampus.edu.tr"
     patch grup_uyelik_path(1, 9), params: { karar: "onaylandi" }
     assert_equal "beklemede", GrupUyesi.find([1, 9]).durum
   end
